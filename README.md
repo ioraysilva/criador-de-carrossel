@@ -75,3 +75,7 @@ npm test
 ```
 
 Os testes sobem um servidor e verificam login, isolamento entre contas, persistência em SQLite, perfis, alterações concorrentes, downloads, limites e chamadas MCP com o SDK oficial.
+
+## Licença
+
+Código sob a licença MIT (arquivo `LICENSE`): pode usar, modificar e distribuir, inclusive em projetos comerciais, mantendo o aviso de copyright. A fonte Instrument Sans segue a SIL Open Font License 1.1 (`public/fonts/instrument-sans/OFL.txt`). As imagens de emoji da Apple, baixadas por `npm run emoji`, não fazem parte do repositório e seguem os termos da Apple.
