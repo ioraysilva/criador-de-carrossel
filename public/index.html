@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criador de carrossel</title>
+<link rel="stylesheet" href="/app.css">
+
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span> Criador de carrossel</div>
+  <div class="top-actions" id="top-actions" hidden>
+    <button class="button quiet" id="new">Meus projetos</button>
+    <button class="button" id="save-project">Salvar</button>
+    <button class="button" id="export-slide">Baixar slide PNG</button>
+    <button class="button" id="export-pngs" title="Um PNG por slide, sem compactar">Baixar todos PNG</button>
+    <button class="button primary" id="export-all">Baixar carrossel ZIP</button>
+  </div>
+</header>
+<main>
+  <section class="welcome" id="account-view" aria-label="Conta"></section>
+  <section class="welcome" id="welcome" hidden aria-labelledby="welcome-title">
+    <h1 id="welcome-title">Crie seu carrossel</h1>
+    <p>Escolha o formato que será usado em todos os slides do projeto.</p>
+    <form id="new-settings" class="new-settings">
+      <label>Título <input id="new-title" type="text" required maxlength="100" value="Novo carrossel"></label>
+      <label>Estilo <select id="new-style"></select></label>
+      <label>Perfil de criador <select id="new-profile"></select></label>
+    </form>
+    <div class="formats">
+      <button class="format" data-format="square">
+        <span class="format-art" aria-hidden="true"><span class="paper">
+          <span class="mini-profile"><i></i><b></b></span><span class="mini-line long"></span><span class="mini-line"></span>
+        </span></span>
+        <strong>Quadrado</strong><small>1080 × 1080 px</small>
+      </button>
+      <button class="format" data-format="portrait">
+        <span class="format-art" aria-hidden="true"><span class="paper portrait">
+          <span class="mini-profile"><i></i><b></b></span><span class="mini-line long"></span><span class="mini-line"></span><span class="mini-photo"></span>
+        </span></span>
+        <strong>Retrato</strong><small>1080 × 1350 px</small>
+      </button>
+      <button class="format" data-format="story" id="format-story" hidden>
+        <span class="format-art" aria-hidden="true"><span class="paper story">
+          <span class="mini-line long"></span><span class="mini-line"></span><span class="mini-photo"></span>
+        </span></span>
+        <strong>Story / Reels</strong><small>1080 × 1920 px</small>
+      </button>
+    </div>
+  </section>
+  <section class="editor" id="editor" aria-label="Editor de carrossel" hidden>
+    <aside class="controls" aria-label="Controles de edição">
+      <section class="section">
+        <h2>Projeto</h2>
+        <label class="stack">Título <input id="project-title" type="text" maxlength="100"></label>
+        <div class="fields project-options">
+          <label>Estilo <select id="project-style"></select></label>
+          <label>Perfil de criador <select id="project-profile"></select></label>
+        </div>
+        <p class="hint" id="save-state" role="status"></p>
+      </section>
+      <section class="section" id="profile-section">
+        <h2>Perfil do carrossel</h2>
+        <div class="fields">
+          <label>Nome <input id="name" type="text" maxlength="100" autocomplete="off"></label>
+          <label>@usuário <input id="handle" type="text" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </div>
+        <div class="upload">
+          <button class="button" id="choose-avatar">Enviar avatar</button>
+          <button class="button quiet" id="remove-avatar" hidden>Remover avatar</button>
+          <input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/avif,.heic,.heif,.avif" hidden>
+        </div>
+      </section>
+      <section class="section">
+        <h2 id="slide-heading">Slide 1</h2>
+        <div class="field-head">
+          <label for="body-copy">Texto</label>
+          <div class="actions text-tools" role="group" aria-label="Formatação do texto">
+            <button class="button" id="bold" aria-label="Aplicar ou remover negrito" title="Negrito (Ctrl+B ou ⌘B)">B</button>
+            <input id="text-color" type="color" value="#0783c8" aria-label="Escolher cor do texto">
+            <button class="button" id="apply-color">Aplicar cor</button>
+            <button class="button" id="remove-color">Remover cor</button>
+          </div>
+        </div>
+        <textarea id="body-copy" maxlength="6000" rows="5" aria-describedby="text-hint"></textarea>
+        <p class="hint" id="text-hint">Separe parágrafos com uma linha em branco. Selecione um trecho para aplicar negrito ou cor.</p>
+        <div id="x-text-tools">
+        <label class="toggle"><input type="checkbox" id="headline"> Usar primeiro parágrafo como headline</label>
+        <label class="toggle"><input type="checkbox" id="number"> Mostrar número no slide</label>
+        </div>
+        <div id="nativo-tools" hidden>
+          <p class="hint" id="nativo-hint">Separe os blocos com uma linha em branco. Os seletores abaixo mudam o bloco em que o cursor está. Também vale escrever {laranja}, {preto}, {branco}, {livre} (texto direto, sem bloco) ou {fundo=#cc2d15 texto=#ffffff alinhar=esquerda}. Destaque com ==palavra==.</p>
+          <div class="fields">
+            <label>Posição dos blocos
+              <select id="block-position">
+                <option value="bottom">Embaixo</option>
+                <option value="middle">No meio</option>
+              </select>
+            </label>
+            <label>Alinhamento do slide
+              <select id="slide-align">
+                <option value="center">Centro</option>
+                <option value="left">Esquerda</option>
+                <option value="right">Direita</option>
+              </select>
+            </label>
+          </div>
+          <label>Acabamento
+            <select id="nativo-finish">
+              <option value="original">Original · bordas retas</option>
+              <option value="refinada">Refinado · cantos e padding maiores</option>
+            </select>
+          </label>
+          <label class="toggle"><input type="checkbox" id="block-boxed"> Usar bloco atrás do texto</label>
+          <div class="nativo-color">
+            <span class="field-label">Destaque</span>
+            <div class="color-row">
+              <input id="highlight-color" type="color" value="#e0b04a" aria-label="Cor de destaque">
+              <input id="highlight-hex" type="text" maxlength="7" value="#E0B04A" aria-label="Hexadecimal do destaque" class="hex-input">
+              <button type="button" class="swatch" data-target="highlight" data-color="#e0b04a" title="Dourado" style="background:#e0b04a"></button>
+            </div>
+          </div>
+          <h3 class="nativo-sub">Bloco sob o cursor</h3>
+          <div class="nativo-color">
+            <span class="field-label">Fundo do bloco</span>
+            <div class="color-row">
+              <input id="block-fill" type="color" value="#cc2d15" aria-label="Cor de fundo do bloco">
+              <input id="block-fill-hex" type="text" maxlength="7" value="#CC2D15" aria-label="Hexadecimal do fundo do bloco" class="hex-input">
+              <button type="button" class="swatch" data-target="fill" data-color="#000000" title="Preto" style="background:#000000"></button>
+              <button type="button" class="swatch" data-target="fill" data-color="#ffffff" title="Branco" style="background:#ffffff"></button>
+              <button type="button" class="swatch" data-target="fill" data-color="#cc2d15" title="Laranja" style="background:#cc2d15"></button>
+            </div>
+          </div>
+          <div class="nativo-color">
+            <span class="field-label">Cor do texto</span>
+            <div class="color-row">
+              <input id="block-ink" type="color" value="#ffffff" aria-label="Cor do texto do bloco">
+              <input id="block-ink-hex" type="text" maxlength="7" value="#FFFFFF" aria-label="Hexadecimal do texto do bloco" class="hex-input">
+              <button type="button" class="swatch" data-target="ink" data-color="#ffffff" title="Branco" style="background:#ffffff"></button>
+              <button type="button" class="swatch" data-target="ink" data-color="#000000" title="Preto" style="background:#000000"></button>
+            </div>
+          </div>
+          <label>Alinhamento deste bloco
+            <select id="block-align">
+              <option value="">Herdar do slide</option>
+              <option value="center">Centro</option>
+              <option value="left">Esquerda</option>
+              <option value="right">Direita</option>
+            </select>
+          </label>
+          <div class="actions" style="margin-top:10px">
+            <button class="button" id="highlight-selection" type="button">Destacar seleção</button>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 id="media-heading">Imagem do slide</h2>
+        <p class="hint" id="media-single-label">Uma imagem por slide, em destaque abaixo do texto.</p>
+        <div id="nativo-slide-bg" hidden>
+          <div class="nativo-color">
+            <span class="field-label">Cor do slide liso</span>
+            <div class="color-row">
+              <input id="slide-background" type="color" value="#000000" aria-label="Cor de fundo do slide liso">
+              <input id="slide-background-hex" type="text" maxlength="7" value="#000000" aria-label="Hexadecimal do fundo do slide" class="hex-input">
+              <button type="button" class="swatch" data-target="background" data-color="#000000" title="Preto" style="background:#000000"></button>
+              <button type="button" class="swatch" data-target="background" data-color="#ffffff" title="Branco" style="background:#ffffff"></button>
+              <button type="button" class="swatch" data-target="background" data-color="#cc2d15" title="Laranja" style="background:#cc2d15"></button>
+            </div>
+          </div>
+          <p class="hint">Usada quando o slide não tem foto. Com foto, o fundo é a imagem em tela cheia.</p>
+        </div>
+        <div class="actions">
+          <button class="button" id="choose-media">Adicionar imagem</button>
+          <a class="button" id="download-media" hidden>Baixar imagem</a>
+          <button class="button quiet" id="remove-media" hidden>Remover imagem</button>
+          <input type="file" id="media-file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/avif,.heic,.heif,.avif" hidden>
+        </div>
+        <div id="media-pair" hidden>
+          <div class="actions">
+            <button class="button" id="choose-media2">Adicionar imagem direita</button>
+            <a class="button" id="download-media2" hidden>Baixar imagem direita</a>
+            <button class="button quiet" id="remove-media2" hidden>Remover imagem direita</button>
+            <input type="file" id="media2-file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/avif,.heic,.heif,.avif" hidden>
+          </div>
+        </div>
+        <div class="crop" id="crop" hidden>
+          <label id="crop-target-wrap" hidden>Qual imagem
+            <select id="crop-target">
+              <option value="media">Esquerda</option>
+              <option value="media2">Direita</option>
+            </select>
+          </label>
+          <label>Enquadramento
+            <select id="fit"><option value="cover">Preencher quadro</option><option value="contain">Mostrar imagem inteira</option></select>
+          </label>
+          <div class="fields" id="positions">
+            <label>Horizontal <input id="position-x" type="range" min="0" max="100" value="50"></label>
+            <label>Vertical <input id="position-y" type="range" min="0" max="100" value="50"></label>
+          </div>
+        </div>
+      </section>
+    </aside>
+    <div class="workspace">
+      <section class="stage" aria-labelledby="preview-title">
+        <div class="stage-head"><h2 id="preview-title">Prévia</h2><span class="dimensions" id="dimensions"></span></div>
+        <div class="preview-box">
+          <canvas id="preview" role="img" aria-label="Prévia do slide"></canvas>
+          <p id="warning" role="status" hidden></p>
+        </div>
+      </section>
+      <section class="strip" aria-labelledby="slides-title">
+        <div class="strip-head">
+          <h2 id="slides-title">Carrossel <span id="slide-count"></span></h2>
+          <div class="actions">
+            <button class="button" id="earlier" aria-label="Mover slide para a esquerda" title="Mover para a esquerda">←</button>
+            <button class="button" id="later" aria-label="Mover slide para a direita" title="Mover para a direita">→</button>
+            <button class="button" id="duplicate">Duplicar</button>
+            <button class="button quiet" id="delete">Excluir</button>
+            <button class="button primary" id="add">+ Slide</button>
+          </div>
+        </div>
+        <div class="slides" id="slides" aria-label="Slides"></div>
+      </section>
+    </div>
+  </section>
+</main>
+<p id="status" role="status"></p>
+<script type="module" src="/editor.mjs"></script>
+<dialog id="pngs-dialog">
+  <h2>PNGs do carrossel</h2>
+  <p>Clique em cada slide para salvar, um de cada vez. Assim o navegador abre só uma janela de salvar por vez.</p>
+  <ol class="png-list" id="pngs-list"></ol>
+  <div class="actions">
+    <button class="button quiet" id="pngs-close" type="button">Fechar</button>
+    <button class="button primary" id="pngs-next" type="button">Baixar próximo</button>
+  </div>
+</dialog>
+</body>
+</html>
